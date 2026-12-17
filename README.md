@@ -1,76 +1,39 @@
 # ESP32 Projects — Public OTA Firmware Releases
 
-This repository distributes compiled firmware binaries and OTA version manifests
-for the projects maintained in
-[masterlog80/ESP32-projects](https://github.com/masterlog80/ESP32-projects).
+Public firmware binaries and OTA manifests for [masterlog80/ESP32-projects](https://github.com/masterlog80/ESP32-projects).
 
-## Current firmware release
+## Current release
 
-The latest published coordinated release is
-[v1.0.14](https://github.com/masterlog80/ESP32-projects-releases/releases/tag/v1.0.14).
-It contains all four firmware variants:
+Latest coordinated release: [v1.0.14](https://github.com/masterlog80/ESP32-projects-releases/releases/tag/v1.0.14).
 
-| Device | Manifest | Release asset |
+| Device | Manifest | Firmware |
 |---|---|---|
 | ESP32 Clock & Weather | [weather.json](manifests/weather.json) | [weather.bin](https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.14/weather.bin) |
 | ESP32 Clock & Calendar | [calendar.json](manifests/calendar.json) | [calendar.bin](https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.14/calendar.bin) |
 | Power Monitor — Round | [powermonitor-round.json](manifests/powermonitor-round.json) | [powermonitor-round.bin](https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.14/powermonitor-round.bin) |
-| Power Monitor — Square | [powermonitor-square.json](manifests/powermonitor-square.json) | [powermonitor-square.bin](https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.14/powermonitor-square.bin) |
 
-Each manifest identifies the project and firmware version, provides the matching
-release-asset URL, and includes the binary's SHA-256 checksum. A device fetches
-only its own manifest and verifies the downloaded image before activating it.
+Power Monitor Square has been discontinued and removed from the supported build/release pipeline. Its OTA manifest is removed. Historical GitHub Releases may still contain square firmware assets; these must be deleted separately from each release record.
+
+Each active manifest identifies the project/version, firmware URL and SHA-256 checksum. Devices fetch only their own manifest and verify the image before activation.
 
 ## Configuration and privacy
 
-This is a **public distribution repository**. It contains firmware binaries and
-manifests, not per-device configuration.
+This is a public distribution repository, not a place for per-device configuration.
 
-- Clock & Weather and Clock & Calendar public release builds use placeholder
-  Wi-Fi settings. On supported devices, the first USB-installed firmware stores
-  the locally configured Wi-Fi credentials in ESP32 NVS; OTA updates retain
-  those stored values.
-- Calendar iCal feed URLs are private device configuration. The Calendar
-  release is built from the example configuration, and each device retains its
-  configured feeds in NVS (up to eight). The private feed URLs are not published
-  in this repository or included in the public release binaries.
-- Power Monitor Round uses stored Wi-Fi credentials when running the public
-  OTA build. However, its API server URL and optional API key are compile-time
-  settings from the source repository's `include/config.h`; a custom value can
-  be replaced by a public OTA image.
-- **Power Monitor Square currently has a Wi-Fi OTA persistence limitation.**
-  Its firmware explicitly attempts to connect using the compiled SSID/password,
-  while public release images contain placeholders. An OTA update can therefore
-  prevent it from reconnecting. Its other `config.h` settings are also
-  compiled into the image. See the source repository README before updating
-  this device.
+- Clock & Weather and Clock & Calendar use placeholder Wi-Fi settings in public builds; locally provisioned Wi-Fi credentials are retained in ESP32 NVS across OTA updates.
+- Calendar feed URLs are stored per device in NVS (up to eight) and are not published here. Treat secret iCal URLs as credentials.
+- Power Monitor Round reuses saved Wi-Fi credentials. Its API server URL and optional API key are compile-time settings and may be replaced by a public OTA image.
 
-Never commit Wi-Fi credentials, Google Calendar secret iCal URLs, API keys or
-other private configuration to either repository. A Google Calendar secret iCal
-URL acts as a credential: anyone who obtains it may be able to read the feed.
+Never commit Wi-Fi passwords, calendar feed URLs or API keys.
 
 ## Release process
 
-GitHub Actions in the source repository builds all four projects together when
-firmware project files change on `main`, then publishes one coordinated release
-and updates all four manifests here. Documentation-only changes do not trigger
-a firmware release. The workflow also supports intentionally publishing an
-exact version by pushing a valid `vMAJOR.MINOR.PATCH` tag.
+GitHub Actions in the source repository builds the three supported projects when firmware files change on `main`, then publishes a coordinated release and updates the three manifests. Documentation-only changes do not trigger a release. An exact `vMAJOR.MINOR.PATCH` tag is also supported.
 
-The source repository's Actions workflow requires the `OTA_RELEASE_TOKEN`
-secret. That token is stored in the source repository's Actions secrets and is
-limited to this repository with **Contents: Read and write** permission. It is
-not stored in this public distribution repository.
+The source workflow uses `OTA_RELEASE_TOKEN`, stored only in the source repository's Actions secrets and limited to this repository with **Contents: Read and write** permission.
 
-## Installation and support
+## Installation
 
-Firmware builds created before OTA support must first be replaced by an
-OTA-enabled build over USB, using the correct project configuration and
-partition layout. After that one-time installation, supported devices check
-for updates at startup and every 24 hours.
+Older firmware must first be replaced over USB with an OTA-enabled build and the correct partition layout. Supported devices then check for updates at startup and every 24 hours. OTA uses HTTPS and SHA-256 verification; automatic runtime rollback after startup failure is not currently enabled.
 
-OTA uses HTTPS and SHA-256 image verification. It does not currently provide
-automatic runtime rollback if a new firmware image installs successfully but
-then fails during startup. For hardware setup, exact configuration steps,
-project-specific persistence behavior and diagnostics, see the
-[source repository README](https://github.com/masterlog80/ESP32-projects#device-configuration-and-persistence).
+See the [source repository README](https://github.com/masterlog80/ESP32-projects) for setup, configuration and diagnostics.
