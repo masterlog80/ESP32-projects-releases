@@ -1,6 +1,6 @@
 {
   "project": "calendar",
-  "version": "1.0.13",
-  "firmware_url": "https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.13/calendar.bin",
-  "sha256": "2ceb796e1146c918ade97fddb58af2842773c4572e74ed748ec7a33ac77e84a6"
+  "version": "1.0.14",
+  "firmware_url": "https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.14/calendar.bin",
+  "sha256": "0a87c26bee8b430b5e12a33a244199c85b0df770b8ca342df1c14c5b27a98775"
 }
