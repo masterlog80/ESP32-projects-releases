@@ -1,6 +1,6 @@
 {
   "project": "powermonitor-square",
-  "version": "1.0.12",
-  "firmware_url": "https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.12/powermonitor-square.bin",
-  "sha256": "528afc1fe2cf3c19925b77c8b980ccf17b999b3d9fd4e658a2f30f7812801a5c"
+  "version": "1.0.13",
+  "firmware_url": "https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.13/powermonitor-square.bin",
+  "sha256": "1fad2c57c758f3debeb6d3c60c02c10a4ad3a50ef5742bd0fd578b4bbe6b2601"
 }
