@@ -8,10 +8,10 @@ Latest coordinated release: [open the latest release](https://github.com/masterl
 
 | Device | Manifest | Firmware |
 |---|---|---|
-| ESP32 Clock & Weather | [weather.json](manifests/weather.json) | [weather.bin](https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.14/weather.bin) |
+| ESP32 Clock & Weather | [weather.json](manifests/weather.json) | `weather.bin` |
 | ESP32 Clock & Calendar | [calendar.json](manifests/calendar.json) | `calendar.bin` |
 | ESP32 Clock + Weather + Calendar | [weather-calendar.json](manifests/weather-calendar.json) | `weather-calendar.bin` |
-| Power Monitor — Round | [powermonitor-round.json](manifests/powermonitor-round.json) | [powermonitor-round.bin](https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.14/powermonitor-round.bin) |
+| Power Monitor — Round | [powermonitor-round.json](manifests/powermonitor-round.json) | `powermonitor-round.bin` |
 
 Power Monitor Square has been discontinued and removed from the supported build/release pipeline. Its OTA manifest is removed. Historical GitHub Releases may still contain square firmware assets; these must be deleted separately from each release record.
 
