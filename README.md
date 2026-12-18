@@ -4,12 +4,13 @@ Public firmware binaries and OTA manifests for [masterlog80/ESP32-projects](http
 
 ## Current release
 
-Latest coordinated release: [v1.0.14](https://github.com/masterlog80/ESP32-projects-releases/releases/tag/v1.0.14).
+Latest coordinated release: [open the latest release](https://github.com/masterlog80/ESP32-projects-releases/releases/latest).
 
 | Device | Manifest | Firmware |
 |---|---|---|
 | ESP32 Clock & Weather | [weather.json](manifests/weather.json) | [weather.bin](https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.14/weather.bin) |
-| ESP32 Clock & Calendar | [calendar.json](manifests/calendar.json) | [calendar.bin](https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.14/calendar.bin) |
+| ESP32 Clock & Calendar | [calendar.json](manifests/calendar.json) | `calendar.bin` |
+| ESP32 Clock + Weather + Calendar | [weather-calendar.json](manifests/weather-calendar.json) | `weather-calendar.bin` |
 | Power Monitor — Round | [powermonitor-round.json](manifests/powermonitor-round.json) | [powermonitor-round.bin](https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.14/powermonitor-round.bin) |
 
 Power Monitor Square has been discontinued and removed from the supported build/release pipeline. Its OTA manifest is removed. Historical GitHub Releases may still contain square firmware assets; these must be deleted separately from each release record.
@@ -28,7 +29,7 @@ Never commit Wi-Fi passwords, calendar feed URLs or API keys.
 
 ## Release process
 
-GitHub Actions in the source repository builds the three supported projects when firmware files change on `main`, then publishes a coordinated release and updates the three manifests. Documentation-only changes do not trigger a release. An exact `vMAJOR.MINOR.PATCH` tag is also supported.
+GitHub Actions in the source repository builds the four supported projects when firmware files change on `main`, then publishes a coordinated release and updates all four manifests. Documentation-only changes do not trigger a release. An exact `vMAJOR.MINOR.PATCH` tag is also supported.
 
 The source workflow uses `OTA_RELEASE_TOKEN`, stored only in the source repository's Actions secrets and limited to this repository with **Contents: Read and write** permission.
 
