@@ -1,6 +1,6 @@
 {
   "project": "weather-calendar",
-  "version": "1.0.65",
-  "firmware_url": "https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.65/weather-calendar.bin",
-  "sha256": "10c4b3aedf0df676adcb077c01478f3ccde15fe771390fef359d3dcdd65f6920"
+  "version": "1.0.66",
+  "firmware_url": "https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.66/weather-calendar.bin",
+  "sha256": "6470fdf7230a1ef75366b8dec589274525ffc6011c2726bee3bf556b15566cc7"
 }
