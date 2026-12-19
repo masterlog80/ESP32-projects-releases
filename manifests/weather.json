@@ -1,6 +1,6 @@
 {
   "project": "weather",
-  "version": "1.0.60",
-  "firmware_url": "https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.60/weather.bin",
-  "sha256": "3a94ab2bd4059bbb75f20a44f02d8ad19073fad77c8d582ea4b8e9aa01b16493"
+  "version": "1.0.61",
+  "firmware_url": "https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.61/weather.bin",
+  "sha256": "dd66bb0409dcc0fc1a5c5b3ad39e53a1359a2534ddc9290fbf4ce040c78f8747"
 }
