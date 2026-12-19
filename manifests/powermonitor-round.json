@@ -1,6 +1,6 @@
 {
   "project": "powermonitor-round",
-  "version": "1.0.66",
-  "firmware_url": "https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.66/powermonitor-round.bin",
-  "sha256": "e8acd4b7604dee1d95bfb177e389a7efc8570a3f71c8af88724be16d1b0eaad7"
+  "version": "1.0.67",
+  "firmware_url": "https://github.com/masterlog80/ESP32-projects-releases/releases/download/v1.0.67/powermonitor-round.bin",
+  "sha256": "9311a0681e6bb017e89ec24039d9dae508b92d32d7eba62d3ba754c7569c4118"
 }
